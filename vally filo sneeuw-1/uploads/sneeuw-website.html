@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNEEUW — Music Video Treatment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #0a1119;
+    --frost: #141f2c;
+    --frost-2: #1c2c3d;
+    --ice: #9fb7c9;
+    --snow: #f2f6f8;
+    --ember: #e8763a;
+    --ember-soft: rgba(232,118,58,0.15);
+    --line: rgba(159,183,201,0.16);
+    --serif: 'Newsreader', serif;
+    --sans: 'Inter', sans-serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--night);
+    color: var(--snow);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* film grain overlay */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 500;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* vignette */
+  .vignette{
+    position: fixed; inset:0; pointer-events:none; z-index: 400;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+  }
+
+  #snowfall{ position: fixed; inset:0; z-index: 1; pointer-events:none; }
+  #snowfall span{
+    position:absolute; top:-10px;
+    display:block; border-radius:50%;
+    background: rgba(242,246,248,0.75);
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes fall{
+    to{ transform: translateY(105vh) translateX(var(--drift, 0px)); }
+  }
+
+  section{ position: relative; z-index: 2; }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 30%, rgba(232,118,58,0.10), transparent 60%),
+      linear-gradient(180deg, #0a1119 0%, #0d1620 60%, #101d29 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 40px 24px;
+  }
+  .hero .eyebrow{
+    font-family: var(--sans); letter-spacing: 0.35em; text-transform: uppercase;
+    font-size: 12px; color: var(--ice); opacity: 0.8; margin-bottom: 22px;
+  }
+  .hero h1{
+    font-family: var(--display);
+    font-size: clamp(72px, 16vw, 180px);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--snow);
+    text-shadow: 0 0 60px rgba(159,183,201,0.25);
+  }
+  .hero .lyric{
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ice);
+    font-size: clamp(16px, 2.4vw, 22px);
+    margin-top: 26px;
+    max-width: 620px;
+  }
+  .hero .lyric span{ color: var(--ember); font-style: normal; }
+  .scroll-cue{
+    margin-top: 56px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--ice); opacity: 0.55;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .eyebrow-num{
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.25em; color: var(--ember);
+    text-transform: uppercase; margin-bottom: 10px; display:block;
+  }
+  h2.title{
+    font-family: var(--display);
+    font-size: clamp(36px, 6vw, 56px);
+    letter-spacing: 0.02em;
+    color: var(--snow);
+    margin-bottom: 28px;
+  }
+
+  .section-pad{ padding: 120px 0; }
+  .section-pad.tight{ padding: 90px 0; }
+  .border-top{ border-top: 1px solid var(--line); }
+
+  /* ---------- CONCEPT ---------- */
+  .concept p{ color: var(--ice); font-size: 17px; max-width: 680px; margin-bottom: 18px; }
+  .concept strong{ color: var(--snow); font-weight: 500; }
+  .duality{
+    display:flex; gap: 0; margin-top: 48px; border: 1px solid var(--line); border-radius: 4px; overflow:hidden;
+  }
+  .duality > div{ flex:1; padding: 32px 28px; }
+  .duality .cold{ background: linear-gradient(180deg, var(--frost), var(--frost-2)); }
+  .duality .warm{ background: linear-gradient(180deg, #241812, #1a1310); }
+  .duality h3{ font-family: var(--display); letter-spacing: 0.05em; font-size: 22px; margin-bottom: 10px; }
+  .duality .cold h3{ color: var(--ice); }
+  .duality .warm h3{ color: var(--ember); }
+  .duality p{ font-size: 15px; color: rgba(242,246,248,0.65); max-width: none; }
+
+  /* ---------- TIMELINE / SCENES ---------- */
+  .timeline{ position: relative; margin-top: 20px; }
+  .timeline::before{
+    content:""; position:absolute; left: 10px; top: 8px; bottom: 8px; width: 1px;
+    background: linear-gradient(180deg, var(--ember), var(--ice) 40%, var(--ice) 90%, transparent);
+    opacity: 0.4;
+  }
+  .scene{
+    position: relative; padding-left: 40px; padding-bottom: 56px;
+  }
+  .scene:last-child{ padding-bottom: 0; }
+  .scene::before{
+    content:""; position:absolute; left: 5px; top: 6px; width: 11px; height:11px; border-radius:50%;
+    background: var(--night); border: 2px solid var(--ember);
+  }
+  .scene .lyric{
+    font-family: var(--serif); font-style: italic; color: var(--snow);
+    font-size: 19px; margin-bottom: 12px; line-height: 1.5;
+  }
+  .scene .desc{ color: var(--ice); font-size: 15.5px; }
+  .scene .desc b{ color: var(--snow); font-weight: 500; }
+
+  /* ---------- LOCATIONS ---------- */
+  .loc-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); margin-top: 10px;
+  }
+  .loc{ background: var(--night); padding: 26px 24px; }
+  .loc h4{ font-family: var(--display); letter-spacing: 0.03em; font-size: 21px; color: var(--snow); margin-bottom: 8px; }
+  .loc p{ color: var(--ice); font-size: 14.5px; }
+
+  /* ---------- LOOK: color / styling ---------- */
+  .swatches{ display:flex; gap: 14px; margin: 24px 0 8px; flex-wrap: wrap; }
+  .swatch{ width: 84px; }
+  .swatch .chip{ height: 60px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.08); }
+  .swatch span{ display:block; font-size: 11px; color: var(--ice); margin-top: 6px; letter-spacing: 0.02em; }
+
+  .look-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
+  .look-grid h4{ font-family: var(--display); font-size: 20px; letter-spacing: 0.03em; color: var(--ember); margin-bottom: 10px; }
+  .look-grid p{ color: var(--ice); font-size: 15px; }
+
+  /* ---------- GEAR LIST ---------- */
+  .gear-list{ margin-top: 24px; }
+  .gear-row{
+    display:flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .gear-row:last-child{ border-bottom: 1px solid var(--line); }
+  .gear-row .name{ font-family: var(--display); letter-spacing: 0.03em; font-size: 18px; color: var(--snow); }
+  .gear-row .use{ color: var(--ice); text-align: right; max-width: 60%; font-size: 14px; }
+
+  /* ---------- LOGISTICS ---------- */
+  .checklist{ margin-top: 24px; }
+  .check-item{ display:flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .check-item:first-child{ border-top: 1px solid var(--line); }
+  .check-item .mark{ color: var(--ember); font-family: var(--serif); font-style: italic; }
+  .check-item p{ color: var(--ice); font-size: 15px; }
+
+  /* ---------- OUTRO / FREEZE ---------- */
+  .outro{
+    position: relative;
+    min-height: 70vh;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--night);
+    overflow: hidden;
+    text-align:center;
+  }
+  .outro-inner{ position: relative; z-index: 3; }
+  .outro .repeat{
+    font-family: var(--serif); font-style: italic; color: var(--ice);
+    font-size: 18px; opacity: 0.7; margin-bottom: 18px;
+  }
+  .outro h2{
+    font-family: var(--display);
+    font-size: clamp(56px, 12vw, 130px);
+    color: var(--snow);
+    letter-spacing: 0.03em;
+  }
+  .frost-layer{
+    position:absolute; inset:0; z-index: 2;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(200,225,240,0.9), transparent 55%),
+      radial-gradient(circle at 100% 0%, rgba(200,225,240,0.9), transparent 55%),
+      radial-gradient(circle at 0% 100%, rgba(200,225,240,0.9), transparent 55%),
+      radial-gradient(circle at 100% 100%, rgba(200,225,240,0.9), transparent 55%);
+    -webkit-mask-image: linear-gradient(#000,#000);
+    opacity: 0;
+    transition: opacity 1.8s ease, transform 1.8s ease;
+    transform: scale(0.85);
+  }
+  .outro.frozen .frost-layer{ opacity: 0.14; transform: scale(1); }
+
+  footer{
+    text-align:center; padding: 40px 24px 60px; color: var(--ice); opacity: 0.5; font-size: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 720px){
+    .loc-grid{ grid-template-columns: 1fr; }
+    .look-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .duality{ flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    #snowfall{ display:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .frost-layer{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="vignette"></div>
+<div id="snowfall"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">Music Video Treatment — v2</span>
+  <h1>SNEEUW</h1>
+  <p class="lyric">"Zon in me face, <span>temperaturen ver onder de nul</span>."</p>
+  <p class="scroll-cue">↓ scroll</p>
+</section>
+
+<!-- CONCEPT -->
+<section class="section-pad border-top">
+  <div class="wrap concept reveal">
+    <span class="eyebrow-num">01 — Concept</span>
+    <h2 class="title">Eén man,<br>één berg</h2>
+    <p>Geen feestvideo, geen bijfiguren. Eén artiest, ergens hoog in de Zwitserse Alpen, en de tegenstelling die de songtekst letterlijk beschrijft: <strong>felle zon op je gezicht, terwijl het ijskoud is.</strong> Dat is geen metafoor die je met twee losse werelden moet uitbeelden — dat gebeurt gewoon echt op grote hoogte.</p>
+    <p>Daarom filmen we alles op één hoofdlocatie: een gletsjerplateau. Het contrast zit al in de plek zelf.</p>
+
+    <div class="duality">
+      <div class="cold">
+        <h3>IJS — buiten</h3>
+        <p>Sneeuw, gletsjer, wind. De kou die hij opzoekt in plaats van ontvlucht. Koel blauwgrijs, hoog contrast, stilte.</p>
+      </div>
+      <div class="warm">
+        <h3>VUUR — binnen</h3>
+        <p>De haard in het houten chalet. Kwetsbaarheid, warmte, het moment waarop hij zijn muts optrekt en de wereld buitensluit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENES -->
+<section class="section-pad border-top">
+  <div class="wrap reveal">
+    <span class="eyebrow-num">02 — Scene voor scene</span>
+    <h2 class="title">Van songtekst<br>naar beeld</h2>
+  </div>
+  <div class="wrap timeline" style="margin-top:50px;">
+
+    <div class="scene reveal">
+      <p class="lyric">"Ik wil liggen in zacht sneeuw / zon in me face, temperaturen ver onder de nul"</p>
+      <p class="desc"><b>Opening.</b> Extreme wide drone-shot boven het plateau, zakt langzaam in tot close-up. Hij ligt roerloos, ogen dicht, adem zichtbaar. Vroege ochtend, laagstaande zon, organische lens flare. Geen actie — de stilte doet het werk.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Muts over oren, want ik wil niet horen... ik doe dit voor life en ik doe dit voor lowf"</p>
+      <p class="desc"><b>Muts-moment.</b> Hij trekt zijn muts over zijn oren — geluid dempt in de mix. Hard cut naar binnen: houten hut, vuur, hij warmt zijn handen. Handheld, verité-gevoel. Eerste warm/koud-wisseling.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Crystallen die vallen net stof... als een wolf, wat als de volgende dag niet meer komt"</p>
+      <p class="desc"><b>Sneeuw als stof + wolf.</b> Macro slow-motion van sneeuwkristallen in een lichtbundel. Tijdlapse naar de nacht. Silhouet op een richel, hoofd achterover, wolvengehuil. Grade kantelt naar hoog contrast, bijna zwart-wit.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Wat is de volgende afslag voor ons... kijk naar de zon, maar ga niet over stranden"</p>
+      <p class="desc"><b>Kruispunt.</b> Top-down drone op splitsende skisporen. Hij kiest een pad. Een strand flitst 1–2 frames op en verdwijnt weer in sneeuw-static — hij kijkt niet om.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Want ik wil liggen in zacht sneeuw... deze tijden ik wacht veel"</p>
+      <p class="desc"><b>Terug, dichterbij.</b> Hij zingt recht de lens in, liggend. Zonlicht flikkert door passerende wolken over zijn gezicht — natuurlijk, niet nagemaakt.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Deze tijden ik wacht veel... ik laat me leiden door lawines"</p>
+      <p class="desc"><b>Lawine.</b> Hij op de rand van een klif, kijkt uit over de vallei. In de verte: een gecontroleerde lawine. Mens klein, natuur groot — camera blijft stil.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Temperaturen ver onder de nul" — 6x herhaald</p>
+      <p class="desc"><b>Koude-montage.</b> Zes oplopend heftige beelden: sneeuwstorm, hij door de sneeuwjacht, ijs op zijn gezicht, bevroren adem, handen in de sneeuw, ogen die dichtvriezen. Geknipt op het ritme van de herhaling.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Ik hou van je en ik haat je zo... ik hou van me en ik haat mezelf zo erg"</p>
+      <p class="desc"><b>Spiegel.</b> Voor een beslagen raam, hij veegt het schoon. Zijn spiegelbeeld reageert net iets te laat — alsof het een eigen wil heeft. Nooit een tweede persoon in beeld.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Ik wou dat ik kon toveren... ik ging uit van het goede, ik geloofde je"</p>
+      <p class="desc"><b>Magic.</b> Hij gooit sneeuw omhoog — in slow motion blijft het zweven in plaats van vallen. Hoge framerate, tegenlicht, praktisch effect, geen CGI.</p>
+    </div>
+
+    <div class="scene reveal">
+      <p class="lyric">"Ik laat me lijden door lawines... ik wil liggen nu in zacht sneeuw"</p>
+      <p class="desc"><b>Finale.</b> Terug op het plateau van de opening. Camera draait langzaam 180° om zijn liggende lichaam — zon en bergketen draaien zichtbaar mee. Technisch het lastigste shot.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="section-pad border-top">
+  <div class="wrap reveal">
+    <span class="eyebrow-num">03 — Locaties</span>
+    <h2 class="title">Zwitserse Alpen</h2>
+  </div>
+  <div class="wrap loc-grid reveal">
+    <div class="loc">
+      <h4>Jungfraujoch</h4>
+      <p>"Top of Europe" — hoogste treinstation van Europa. Laag, fel zonlicht op een besneeuwd plateau. Opening en slot.</p>
+    </div>
+    <div class="loc">
+      <h4>Klein Matterhorn</h4>
+      <p>Matterhorn Glacier Paradise, Zermatt. Gletsjervlakte met de Matterhorn als iconische achtergrond voor de wide shots.</p>
+    </div>
+    <div class="loc">
+      <h4>Gornergrat</h4>
+      <p>Panoramische bergkam. Geschikt voor zonsopgang/ondergang en de kruispunt-scene met skisporen.</p>
+    </div>
+    <div class="loc">
+      <h4>Diavolezza / Corvatsch</h4>
+      <p>Engadin. Afgelegen en stil — past bij de eenzame richel-shots en het wolf-moment bij nacht.</p>
+    </div>
+    <div class="loc">
+      <h4>Houten berghut</h4>
+      <p>Bij Engadin of boven Zermatt. Interieur voor de haard- en spiegelscène.</p>
+    </div>
+    <div class="loc">
+      <h4>Après-ski bar</h4>
+      <p>Zermatt of St. Moritz. Kort, verworpen beeld — het feest dat wordt overgeslagen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOOK -->
+<section class="section-pad border-top">
+  <div class="wrap reveal">
+    <span class="eyebrow-num">04 — Look</span>
+    <h2 class="title">Kleur, licht<br>& styling</h2>
+    <p style="color:var(--ice); max-width:620px; font-size:15.5px;">Koel blauwgrijs buiten, warme oranje/amber pockets bij vuur en zon. Hoog contrast en filmkorrel — dichter bij Kendrick's <em>DAMN.</em> dan bij een gladde wintersport-reclame.</p>
+
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#141f2c"></div><span>Frost</span></div>
+      <div class="swatch"><div class="chip" style="background:#9fb7c9"></div><span>Ice</span></div>
+      <div class="swatch"><div class="chip" style="background:#f2f6f8"></div><span>Snow</span></div>
+      <div class="swatch"><div class="chip" style="background:#e8763a"></div><span>Ember</span></div>
+      <div class="swatch"><div class="chip" style="background:#0a1119"></div><span>Night</span></div>
+    </div>
+
+    <div class="look-grid">
+      <div>
+        <h4>Cast</h4>
+        <p>Uitsluitend de artiest, van begin tot eind. Geen dansers, geen figuranten. Fysieke, rauwe performance op de piekmomenten in plaats van gepolijste lipsync.</p>
+      </div>
+      <div>
+        <h4>Styling</h4>
+        <p>Donkere, technische bergkleding gemixt met streetwear — shell jacket over baggy denim/cargo. De muts als terugkerende prop. Binnen: losser, warmer shirt bij de haard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEAR -->
+<section class="section-pad border-top">
+  <div class="wrap reveal">
+    <span class="eyebrow-num">05 — Camera</span>
+    <h2 class="title">Wat je nodig hebt</h2>
+    <div class="gear-list">
+      <div class="gear-row"><span class="name">Drone</span><span class="use">Wide shots, top-down kruispunt, orbit-shot finale</span></div>
+      <div class="gear-row"><span class="name">Macrolens</span><span class="use">Sneeuwkristallen, ijs, adem, ogen, handen</span></div>
+      <div class="gear-row"><span class="name">Statief</span><span class="use">Tijdlapse, lawine-shot, spiegelscène</span></div>
+      <div class="gear-row"><span class="name">Handheld / gimbal</span><span class="use">Interieur, intieme momenten</span></div>
+      <div class="gear-row"><span class="name">Hoge framerate</span><span class="use">Slow-motion sneeuw, het toveren-moment</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="section-pad border-top">
+  <div class="wrap reveal">
+    <span class="eyebrow-num">06 — Regelen</span>
+    <h2 class="title">Voor het draait</h2>
+    <div class="checklist">
+      <div class="check-item"><span class="mark">01</span><p>Jungfraujoch en Klein Matterhorn: alleen bereikbaar met kabelbaan/trein, beperkte tijdslots — vroeg beginnen voor het beste licht.</p></div>
+      <div class="check-item"><span class="mark">02</span><p>Geen lawine forceren — samenwerken met de lokale bergveiligheidsdienst, of stockbeeld/VFX als terugval.</p></div>
+      <div class="check-item"><span class="mark">03</span><p>Koude-veiligheid: korte shifts op de gletsjer, warmtetenten, EHBO stand-by.</p></div>
+      <div class="check-item"><span class="mark">04</span><p>Muts-moment vraagt vroege afstemming met de mixing engineer voor de gedempte-geluid transitie.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="outro" id="outro">
+  <div class="frost-layer"></div>
+  <div class="outro-inner">
+    <p class="repeat">"Temperaturen ver onder de nul..."</p>
+    <h2>fucking ijskoud</h2>
+  </div>
+</section>
+
+<footer>SNEEUW — Music Video Treatment · FiqqieShotIt</footer>
+
+<script>
+  // sneeuw genereren
+  const field = document.getElementById('snowfall');
+  const flakes = 60;
+  for(let i=0;i<flakes;i++){
+    const s = document.createElement('span');
+    const size = Math.random()*3.5 + 1.5;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'vw';
+    s.style.opacity = (Math.random()*0.5+0.3).toFixed(2);
+    s.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    const dur = Math.random()*10+8;
+    s.style.animationDuration = dur+'s';
+    s.style.animationDelay = (Math.random()*dur*-1)+'s';
+    field.appendChild(s);
+  }
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // freeze effect op outro
+  const outro = document.getElementById('outro');
+  const io2 = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ outro.classList.add('frozen'); } });
+  },{threshold:0.5});
+  io2.observe(outro);
+</script>
+
+</body>
+</html>
